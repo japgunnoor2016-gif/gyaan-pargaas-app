@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pa">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c37">
+    <meta name="description" content="Punjabi-first offline test maker and quiz app.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Gyaan Pargaas | ਗਿਆਨ ਪਰਗਾਸ</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Gyaan Pargaas home">
+        <span class="brand-mark" aria-hidden="true">ਗ</span>
+        <span><strong>ਗਿਆਨ ਪਰਗਾਸ</strong><small>Where Knowledge Creates Success</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="connection-status" class="connection-status">Checking connection…</span>
+        <button id="install-button" class="button button-quiet" hidden>Install app</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ਤਿਆਰੀ • ਅਭਿਆਸ • ਸਫਲਤਾ</p>
+          <h1>Learn at your pace.</h1>
+          <p class="intro-copy">Create practice tests, take them anytime, and review what you’ve learned—even offline.</p>
+        </div>
+        <div class="offline-badge"><span aria-hidden="true">●</span> Your tests stay on this device</div>
+      </section>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab is-active" data-screen="library" aria-selected="true">My tests</button>
+        <button class="tab" data-screen="builder" aria-selected="false">Create a test</button>
+      </nav>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="library-screen" class="screen">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR LIBRARY</p><h2>Practice tests</h2></div>
+          <label class="button button-outline import-button" for="import-file">Import test</label>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div id="test-list" class="test-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">✦</div>
+          <h3>Your first test starts here</h3>
+          <p>Create a test or import a JSON backup to begin practicing.</p>
+          <button class="button button-primary" data-go-builder>Create a test</button>
+        </div>
+      </section>
+
+      <section id="builder-screen" class="screen" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">TEST MAKER</p><h2>Create a test</h2></div>
+        </div>
+        <form id="test-form" class="panel">
+          <label class="field">
+            <span>Test title</span>
+            <input id="test-title" name="title" maxlength="100" required placeholder="e.g. Punjabi grammar practice">
+          </label>
+          <label class="field">
+            <span>Exam category <span class="muted">(optional)</span></span>
+            <input id="test-category" name="category" maxlength="60" placeholder="e.g. PSSSB, PCS-CSAT">
+          </label>
+          <div class="divider"></div>
+          <div class="question-heading">
+            <div><p class="eyebrow">QUESTION <span id="question-number">1</span></p><h3>Add an MCQ</h3></div>
+            <span class="muted">Four options</span>
+          </div>
+          <label class="field">
+            <span>Question</span>
+            <textarea id="question-prompt" rows="3" maxlength="1000" required placeholder="Type your question"></textarea>
+          </label>
+          <div class="option-grid">
+            <label class="field"><span>Option A</span><input id="option-0" maxlength="300" required></label>
+            <label class="field"><span>Option B</span><input id="option-1" maxlength="300" required></label>
+            <label class="field"><span>Option C</span><input id="option-2" maxlength="300" required></label>
+            <label class="field"><span>Option D</span><input id="option-3" maxlength="300" required></label>
+          </div>
+          <div class="option-grid">
+            <label class="field">
+              <span>Correct answer</span>
+              <select id="correct-answer">
+                <option value="0">A</option><option value="1">B</option>
+                <option value="2">C</option><option value="3">D</option>
+              </select>
+            </label>
+            <label class="field"><span>Section <span class="muted">(optional)</span></span><input id="question-section" maxlength="60" placeholder="e.g. ਵਿਆਕਰਨ"></label>
+            <label class="field"><span>Topic <span class="muted">(optional)</span></span><input id="question-topic" maxlength="60" placeholder="e.g. ਨਾਂਵ"></label>
+          </div>
+          <label class="field">
+            <span>Explanation <span class="muted">(optional)</span></span>
+            <textarea id="question-explanation" rows="2" maxlength="1000" placeholder="Explain the answer"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="add-question" class="button button-outline" type="button">Add question</button>
+            <button class="button button-primary" type="submit">Save test <span id="save-count"></span></button>
+          </div>
+          <div id="draft-list" class="draft-list" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="quiz-screen" class="screen" hidden></section>
+    </main>
+
+    <footer><span>Gyaan Pargaas</span><span>Works offline after first visit</span></footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
